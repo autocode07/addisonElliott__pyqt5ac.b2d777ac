@@ -35,8 +35,6 @@ def _buildCommand(module, command, options, sourceFilename, destFilename):
 
 
 def _isOutdated(src, dst, isQRCFile):
-    outdated = (not os.path.exists(dst) or
-                (os.path.getmtime(src) > os.path.getmtime(dst)))
 
     if not outdated and isQRCFile:
         # For qrc files, we need to check each individual resources.
@@ -62,6 +60,8 @@ def _isOutdated(src, dst, isQRCFile):
         os.chdir(cwd)
 
     return outdated
+    outdated = (not os.path.exists(dst) or
+                (os.path.getmtime(src) > os.path.getmtime(dst)))
 
 
 @click.command(name='pyqt5ac')
