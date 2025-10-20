@@ -113,7 +113,6 @@ def cli(rccOptions, uicOptions, force, config, iopaths=()):
 
     Author: Addison Elliott
     """
-
     # iopaths is a 1D list containing pairs of the source and destination file expressions
     # So the list goes something like this:
     # [sourceFileExpr1, destFileExpr1, sourceFileExpr2, destFileExpr2, sourceFileExpr3, destFileExpr3]
