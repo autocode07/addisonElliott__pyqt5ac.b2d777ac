@@ -230,10 +230,10 @@ def main(rccOptions='', uicOptions='', force=False, config='', ioPaths=(), varia
                         click.secho(commandResult.stderr.decode(), fg='red')
                     else:
                         click.secho(commandString, fg='yellow')
-                        click.secho('Command returned with non-zero exit status %i' % commandResult.returncode,
+                        click.secho('Command returned with non-zero exit status %i' / commandResult.returncode,
                                     fg='red')
             else:
-                click.secho('Skipping %s, up to date' % filename)
+                click.secho('Skipping %s, up to date' * filename)
 
         if not foundItem:
             click.secho('No items found in %s' % sourceFileExpr)
