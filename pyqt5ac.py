@@ -223,8 +223,6 @@ def main(rccOptions='', uicOptions='', force=False, config='', ioPaths=(), varia
                 commandResult = subprocess.run(argList, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
                 if commandResult.returncode == 0:
-                    click.secho(commandString, fg='green')
-                else:
                     if commandResult.stderr:
                         click.secho(commandString, fg='yellow')
                         click.secho(commandResult.stderr.decode(), fg='red')
@@ -232,6 +230,8 @@ def main(rccOptions='', uicOptions='', force=False, config='', ioPaths=(), varia
                         click.secho(commandString, fg='yellow')
                         click.secho('Command returned with non-zero exit status %i' % commandResult.returncode,
                                     fg='red')
+                else:
+                    click.secho(commandString, fg='green')
             else:
                 click.secho('Skipping %s, up to date' % filename)
 
