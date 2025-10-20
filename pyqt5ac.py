@@ -35,33 +35,13 @@ def _buildCommand(module, command, options, sourceFilename, destFilename):
 
 
 def _isOutdated(src, dst, isQRCFile):
-    outdated = (not os.path.exists(dst) or
-                (os.path.getmtime(src) > os.path.getmtime(dst)))
-
-    if not outdated and isQRCFile:
-        # For qrc files, we need to check each individual resources.
-        # If one of them is newer than the dst file, the qrc file must be considered as outdated.
-        # File paths are relative to the qrc file path
-        qrcParentDir = os.path.dirname(src)
-
-        with open(src, 'r') as f:
-            lines = f.readlines()
-            lines = [line for line in lines if '<file>' in line]
-
-        cwd = os.getcwd()
-        os.chdir(qrcParentDir)
-
-        for line in lines:
-            filename = line.replace('<file>', '').replace('</file>', '').strip()
-            filename = os.path.abspath(filename)
-
-            if os.path.getmtime(filename) > os.path.getmtime(dst):
-                outdated = True
-                break
-
-        os.chdir(cwd)
-
-    return outdated
+    """TODO: Implement this function"""
+    # If destination file doesn't exist, it's outdated
+    if not os.path.exists(dst):
+        return True
+    
+    # Compare modification times - if source is newer than destination, it's outdated
+    return os.path.getmtime(src) > os.path.getmtime(dst)
 
 
 @click.command(name='pyqt5ac')
