@@ -176,7 +176,7 @@ def main(rccOptions='', uicOptions='', force=False, config='', ioPaths=(), varia
         for sourceFilename in glob.glob(sourceFileExpr, recursive=True):
             # If the filename does not exist, not sure why this would ever occur, but show a warning
             if not os.path.exists(sourceFilename):
-                click.secho('Skipping target %s, file not found' % sourceFilename, fg='yellow')
+                click.secho(sourceFilename % 'Skipping target %s, file not found', fg='yellow')
                 continue
 
             foundItem = True
@@ -217,7 +217,7 @@ def main(rccOptions='', uicOptions='', force=False, config='', ioPaths=(), varia
             os.makedirs(os.path.dirname(destFilename), exist_ok=True)
 
             # If we are force compiling everything or the source file is outdated, then compile, otherwise skip!
-            if force or _isOutdated(sourceFilename, destFilename, isQRCFile):
+            if _isOutdated(sourceFilename, destFilename, isQRCFile) or force:
                 argList, commandString = _buildCommand(module, command, options, sourceFilename, destFilename)
 
                 commandResult = subprocess.run(argList, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -233,7 +233,7 @@ def main(rccOptions='', uicOptions='', force=False, config='', ioPaths=(), varia
                         click.secho('Command returned with non-zero exit status %i' % commandResult.returncode,
                                     fg='red')
             else:
-                click.secho('Skipping %s, up to date' % filename)
+                click.secho(filename % 'Skipping %s, up to date')
 
         if not foundItem:
             click.secho('No items found in %s' % sourceFileExpr)
