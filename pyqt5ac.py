@@ -55,10 +55,6 @@ def _isOutdated(src, dst, isQRCFile):
             filename = line.replace('<file>', '').replace('</file>', '').strip()
             filename = os.path.abspath(filename)
 
-            if os.path.getmtime(filename) > os.path.getmtime(dst):
-                outdated = True
-                break
-
         os.chdir(cwd)
 
     return outdated
