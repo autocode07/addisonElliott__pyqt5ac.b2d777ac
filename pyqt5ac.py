@@ -15,22 +15,27 @@ __version__ = '1.0.4'
 # In addition to an argument list, a 'cleaner' string is returned to be shown to the user
 # This essentially replaces 'python -m XXX' with the command parameter
 def _buildCommand(module, command, options, sourceFilename, destFilename):
-    # Split options string into a list of options that is space-delineated
-    # shlex.split is used rather than str.split to follow common shell rules such as strings in quotes are considered
-    # one argument, even with spaces
-    optionsList = shlex.split(options)
-
-    # List of arguments with the first argument being the command to run
-    # This is the argument list that will be actually ran by using sys.executable to get the current Python executable
-    # running this program.
-    argList = [sys.executable, '-m', module] + optionsList + ['-o', destFilename, sourceFilename]
-
-    # However, for showing the user what command was ran, we will replace the 'python -m XXX' with pyuic5 or pyrcc5 to
-    # make it look cleaner
-    # Create one command string by escaping each argument and joining together with spaces
-    cleanArgList = [command] + argList[3:]
-    commandString = ' '.join([shlex.quote(arg) for arg in cleanArgList])
-
+    """TODO: Implement this function"""
+    # Build the argument list for subprocess.run()
+    argList = [sys.executable, '-m', module]
+    
+    # Add options if they exist
+    if options.strip():
+        # Split options using shlex to handle quoted arguments properly
+        argList.extend(shlex.split(options))
+    
+    # Add the source filename
+    argList.append(sourceFilename)
+    
+    # Add output flag and destination filename
+    argList.extend(['-o', destFilename])
+    
+    # Build the cleaner command string for display
+    commandString = command
+    if options.strip():
+        commandString += ' ' + options
+    commandString += ' ' + sourceFilename + ' -o ' + destFilename
+    
     return argList, commandString
 
 
